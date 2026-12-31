@@ -1,0 +1,981 @@
+[
+ {
+  "name": "delimiter in quotes",
+  "text": "a,b\n\"1,2\",3\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1,2",
+     "3"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "doubled quote",
+  "text": "a,b\n\"say \"\"hi\"\"\",x\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "say \"hi\"",
+     "x"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "CRLF in cell",
+  "text": "a,b\r\n\"l1\r\nl2\",x\r\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "l1\r\nl2",
+     "x"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "lone CR endings",
+  "text": "a,b\r1,2\r",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "no final newline",
+  "text": "a,b\n1,2",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "trailing empty field",
+  "text": "a,b\n1,",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     ""
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "spaces kept",
+  "text": "a,b\n 1 , 2 \n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     " 1 ",
+     " 2 "
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "blank lines",
+  "text": "a,b\n\n1,2\n\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    3
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "one column blank",
+  "text": "a\n1\n\n2\n",
+  "options": {
+   "delimiter": "comma"
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a"
+   ],
+   "keys": [
+    "a"
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     ""
+    ],
+    [
+     "2"
+    ]
+   ],
+   "lines": [
+    2,
+    3,
+    4
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "empty input",
+  "text": "",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 0,
+   "preamble": [],
+   "headers": [],
+   "keys": [],
+   "rows": [],
+   "lines": [],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "header only",
+  "text": "a,b\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [],
+   "lines": [],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "at sign is literal",
+  "text": "a,b\n@,x@y\n",
+  "options": {
+   "null": "--"
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "@",
+     "x@y"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "null token",
+  "text": "a,b\n--,@\n",
+  "options": {
+   "null": "--"
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     null,
+     "@"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "at as null token",
+  "text": "a,b\n@,x\n",
+  "options": {
+   "null": "@"
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     null,
+     "x"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "case sensitive names",
+  "text": "a,A\n1,2\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "A"
+   ],
+   "keys": [
+    "a",
+    "A"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "duplicate names",
+  "text": "a,a,,a_2\n1,2,3,4\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "a",
+    "",
+    "a_2"
+   ],
+   "keys": [
+    "a",
+    "a_2",
+    "column_3",
+    "a_2_2"
+   ],
+   "rows": [
+    [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "semicolon detected",
+  "text": "id;名前\n1;\"東京;大阪\"\n",
+  "options": {},
+  "expect": {
+   "delimiter": ";",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "id",
+    "名前"
+   ],
+   "keys": [
+    "id",
+    "名前"
+   ],
+   "rows": [
+    [
+     "1",
+     "東京;大阪"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "tab detected",
+  "text": "a\tb\n1\t2\n",
+  "options": {},
+  "expect": {
+   "delimiter": "\t",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "pipe detected",
+  "text": "a|b\n1|2\n",
+  "options": {},
+  "expect": {
+   "delimiter": "|",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "emoji",
+  "text": "a,b\n\"😀,x\",é\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "😀,x",
+     "é"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "preamble",
+  "text": "--,--\nNotes, a 5\" stray\n\"never closed\n\nType,Fee\nOrder,--\n",
+  "options": {
+   "require": [
+    "Type",
+    "Fee"
+   ],
+   "null": "--"
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 5,
+   "preamble": [
+    [
+     "--",
+     "--"
+    ],
+    [
+     "Notes, a 5\" stray"
+    ],
+    [
+     "\"never closed"
+    ]
+   ],
+   "headers": [
+    "Type",
+    "Fee"
+   ],
+   "keys": [
+    "Type",
+    "Fee"
+   ],
+   "rows": [
+    [
+     "Order",
+     null
+    ]
+   ],
+   "lines": [
+    6
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "header not found",
+  "text": "a,b\n",
+  "options": {
+   "require": [
+    "type"
+   ]
+  },
+  "expect": {
+   "error": {
+    "code": "header_not_found",
+    "line": 0
+   }
+  }
+ },
+ {
+  "name": "skip lines",
+  "text": "junk\njunk\na,b\n1,2\n",
+  "options": {
+   "skipLines": 2
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 3,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    4
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "unterminated",
+  "text": "a,b\n\"x,1\n",
+  "options": {},
+  "expect": {
+   "error": {
+    "code": "unterminated_quote",
+    "line": 2
+   }
+  }
+ },
+ {
+  "name": "bare quote",
+  "text": "a,b\n5\" nail,1\n",
+  "options": {},
+  "expect": {
+   "error": {
+    "code": "bare_quote",
+    "line": 2
+   }
+  }
+ },
+ {
+  "name": "text after quote",
+  "text": "a,b\n\"x\"y,1\n",
+  "options": {},
+  "expect": {
+   "error": {
+    "code": "text_after_quote",
+    "line": 2
+   }
+  }
+ },
+ {
+  "name": "field count",
+  "text": "a,b\n\"m\nn\",1\n1\n",
+  "options": {
+   "delimiter": "comma"
+  },
+  "expect": {
+   "error": {
+    "code": "field_count",
+    "line": 4
+   }
+  }
+ },
+ {
+  "name": "lenient",
+  "text": "a,b\n5\" nail,\"x\"y\"\n",
+  "options": {
+   "lenient": true
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "5\" nail",
+     "x\"y"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "keep ragged",
+  "text": "a,b\n1\n1,2,3\n",
+  "options": {
+   "keepRagged": true
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     ""
+    ],
+    [
+     "1",
+     "2",
+     "3"
+    ]
+   ],
+   "lines": [
+    2,
+    3
+   ],
+   "raggedLines": [
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "name": "no header",
+  "text": "1,2\n3,4\n",
+  "options": {
+   "noHeader": true
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 0,
+   "preamble": [],
+   "headers": [],
+   "keys": [
+    "column_1",
+    "column_2"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "lines": [
+    1,
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "ISO date stays text",
+  "text": "day,id\n2026-01-05,007\n",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "day",
+    "id"
+   ],
+   "keys": [
+    "day",
+    "id"
+   ],
+   "rows": [
+    [
+     "2026-01-05",
+     "007"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "utf-8 BOM",
+  "base64": "77u/YSxiCjEsMgo=",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "utf-16 LE",
+  "base64": "//5hACwAYgAKAOkALAAWTgoA",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-16",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "é",
+     "世"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "windows-1252",
+  "base64": "YSxiCoAsk3iUCg==",
+  "options": {
+   "encoding": "windows-1252"
+  },
+  "expect": {
+   "delimiter": ",",
+   "encoding": "windows-1252",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "€",
+     "“x”"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ },
+ {
+  "name": "invalid utf-8",
+  "base64": "YQr/Cg==",
+  "options": {},
+  "expect": {
+   "error": {
+    "code": "invalid_encoding",
+    "line": 0
+   }
+  }
+ },
+ {
+  "name": "valid multibyte utf-8",
+  "base64": "YSxiCuKCrCzwnYSeCg==",
+  "options": {},
+  "expect": {
+   "delimiter": ",",
+   "encoding": "utf-8",
+   "headerLine": 1,
+   "preamble": [],
+   "headers": [
+    "a",
+    "b"
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "€",
+     "𝄞"
+    ]
+   ],
+   "lines": [
+    2
+   ],
+   "raggedLines": []
+  }
+ }
+]
